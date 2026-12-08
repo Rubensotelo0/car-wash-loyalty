@@ -3,6 +3,7 @@ import './globals.css';
 export const metadata = {
   title: 'La Carpita · Lealtad',
   description: 'Programa de lealtad del autolavado a domicilio',
+  manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',

@@ -1,41 +1,48 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { supabaseServer } from '../../../../lib/supabaseClient';
+import { supabaseServer } from '../../../../lib/supabaseClient.js';
+import { requireOperator } from '../../../../lib/operatorAuth.js';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
-  try {
-    const cookieStore = cookies();
-    const sessionPhone = cookieStore.get('operator_session')?.value;
+const NO_STORE_HEADERS = {
+  'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+  Pragma: 'no-cache',
+  Expires: '0',
+};
 
-    if (!sessionPhone) {
-      return NextResponse.json({ authenticated: false });
+export async function GET(req) {
+  try {
+    const session = requireOperator(req);
+    if (!session) {
+      return NextResponse.json({ authenticated: false }, { headers: NO_STORE_HEADERS });
     }
 
-    const cleanPhone = String(sessionPhone).replace(/\D/g, '');
     const supabase = supabaseServer();
     const { data: operator, error } = await supabase
       .from('operators')
       .select('id, phone, name, is_active')
-      .eq('phone', cleanPhone)
+      .eq('id', session.id)
+      .eq('phone', session.phone)
       .eq('is_active', true)
       .single();
 
     if (error || !operator) {
-      return NextResponse.json({ authenticated: false });
+      return NextResponse.json({ authenticated: false }, { headers: NO_STORE_HEADERS });
     }
 
-    return NextResponse.json({
-      authenticated: true,
-      operator: {
-        id: operator.id,
-        name: operator.name || 'Operador',
-        phone: operator.phone,
+    return NextResponse.json(
+      {
+        authenticated: true,
+        operator: {
+          id: operator.id,
+          name: operator.name || 'Operador',
+          phone: operator.phone,
+        },
       },
-    });
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (err) {
     console.error('Error al verificar sesión de operador:', err);
-    return NextResponse.json({ authenticated: false });
+    return NextResponse.json({ authenticated: false }, { headers: NO_STORE_HEADERS });
   }
 }

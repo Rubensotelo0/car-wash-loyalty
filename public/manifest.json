@@ -1,0 +1,12 @@
+{
+  "name": "Car Wash La Carpita · Lealtad",
+  "short_name": "La Carpita",
+  "description": "Programa de lealtad del autolavado a domicilio Car Wash La Carpita",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09151d",
+  "theme_color": "#09151d"
+}
