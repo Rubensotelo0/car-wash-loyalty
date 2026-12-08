@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { supabaseServer } from '../../../../lib/supabaseClient.js';
-import { requireOperator } from '../../../../lib/operatorAuth.js';
+import {
+  SESSION_COOKIE_NAME,
+  getSessionCookieOptions,
+  requireOperator,
+  signSession,
+} from '../../../../lib/operatorAuth.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,7 +35,13 @@ export async function GET(req) {
       return NextResponse.json({ authenticated: false }, { headers: NO_STORE_HEADERS });
     }
 
-    return NextResponse.json(
+    const renewedToken = signSession({
+      id: operator.id,
+      phone: operator.phone,
+      name: operator.name || 'Operador',
+    });
+
+    const response = NextResponse.json(
       {
         authenticated: true,
         operator: {
@@ -41,6 +52,10 @@ export async function GET(req) {
       },
       { headers: NO_STORE_HEADERS }
     );
+
+    response.cookies.set(SESSION_COOKIE_NAME, renewedToken, getSessionCookieOptions());
+
+    return response;
   } catch (err) {
     console.error('Error al verificar sesión de operador:', err);
     return NextResponse.json({ authenticated: false }, { headers: NO_STORE_HEADERS });

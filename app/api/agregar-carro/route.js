@@ -3,6 +3,8 @@ import { supabaseServer } from '../../../lib/supabaseClient.js';
 
 export const dynamic = 'force-dynamic';
 
+const PLATE_REGEX = /^[A-Z0-9ÁÉÍÓÚÜÑ\s._-]{2,24}$/;
+
 export async function POST(req) {
   try {
     const { phone, plate } = await req.json();
@@ -11,10 +13,18 @@ export async function POST(req) {
     }
 
     const cleanPhone = String(phone).replace(/\D/g, '');
-    const cleanPlate = String(plate).trim().toUpperCase();
-    if (cleanPhone.length < 10 || !cleanPlate) {
+    const cleanPlate = String(plate).trim().replace(/\s+/g, ' ').toUpperCase();
+
+    if (cleanPhone.length !== 10) {
       return NextResponse.json(
-        { error: 'Teléfono (10 dígitos) o vehículo inválido' },
+        { error: 'El número celular debe tener exactamente 10 dígitos' },
+        { status: 400 }
+      );
+    }
+
+    if (!PLATE_REGEX.test(cleanPlate)) {
+      return NextResponse.json(
+        { error: 'Nombre o placa de vehículo inválido (2 a 24 caracteres permitidos)' },
         { status: 400 }
       );
     }

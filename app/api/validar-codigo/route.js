@@ -16,6 +16,8 @@ const ERROR_STATUS_MAP = {
   EXPIRED: 410,
 };
 
+const PLATE_REGEX = /^[A-Z0-9ÁÉÍÓÚÜÑ\s._-]{2,24}$/;
+
 export async function GET(req) {
   try {
     const { searchParams } = new URL(req.url);
@@ -80,12 +82,23 @@ export async function POST(req) {
     }
 
     const cleanPhone = String(phone).replace(/\D/g, '');
-    const cleanPlate = String(plate).trim().toUpperCase();
+    const cleanPlate = String(plate).trim().replace(/\s+/g, ' ').toUpperCase();
     const cleanToken = String(token).trim().toUpperCase();
 
-    if (cleanPhone.length < 10 || !cleanPlate || !cleanToken) {
+    if (!cleanToken) {
+      return NextResponse.json({ error: 'Falta el código' }, { status: 400 });
+    }
+
+    if (cleanPhone.length !== 10) {
       return NextResponse.json(
-        { error: 'Datos inválidos (código, teléfono de 10 dígitos o vehículo)' },
+        { error: 'El número celular debe tener exactamente 10 dígitos' },
+        { status: 400 }
+      );
+    }
+
+    if (!PLATE_REGEX.test(cleanPlate)) {
+      return NextResponse.json(
+        { error: 'Nombre o placa de vehículo inválido (2 a 24 caracteres permitidos)' },
         { status: 400 }
       );
     }

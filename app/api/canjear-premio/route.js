@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { supabaseServer } from '../../../lib/supabaseClient.js';
+import { supabaseServer, MAX_STAMPS } from '../../../lib/supabaseClient.js';
 import { requireOperator } from '../../../lib/operatorAuth.js';
 
 export const dynamic = 'force-dynamic';
@@ -17,10 +17,10 @@ export async function POST(req) {
     }
 
     const cleanPhone = String(phone).replace(/\D/g, '');
-    const cleanPlate = String(plate).trim().toUpperCase();
-    if (cleanPhone.length < 10 || !cleanPlate) {
+    const cleanPlate = String(plate).trim().replace(/\s+/g, ' ').toUpperCase();
+    if (cleanPhone.length !== 10 || !cleanPlate) {
       return NextResponse.json(
-        { ok: false, error: 'Teléfono o vehículo inválido' },
+        { ok: false, error: 'Teléfono (10 dígitos) o vehículo inválido' },
         { status: 400 }
       );
     }
@@ -31,6 +31,7 @@ export async function POST(req) {
       .update({ stamps: 0 })
       .eq('phone', cleanPhone)
       .eq('plate', cleanPlate)
+      .gte('stamps', MAX_STAMPS)
       .select('stamps')
       .maybeSingle();
 
@@ -44,8 +45,8 @@ export async function POST(req) {
 
     if (!data) {
       return NextResponse.json(
-        { ok: false, error: 'Vehículo no encontrado para este cliente' },
-        { status: 404 }
+        { ok: false, error: 'El vehículo no existe o aún no completa los 5 sellos para canjear' },
+        { status: 409 }
       );
     }
 
