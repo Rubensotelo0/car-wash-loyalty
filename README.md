@@ -1,48 +1,112 @@
-# La Carpita · Programa de lealtad
+# La Carpita · Programa de Lealtad
 
-Next.js + Supabase. Traduce a producción la lógica que ya probamos en el prototipo:
-código de un solo uso con expiración de 90s, tarjeta por número de celular sin
-verificación por SMS, deshacer sello y canje de premio con confirmación verbal.
+Aplicación web de tarjeta de lealtad por vehículo para autolavado a domicilio (**5 lavados pagados = 6.º gratis**).
 
-## 1. Crea el proyecto en Supabase
-1. Ve a https://supabase.com y crea un proyecto gratis.
-2. En el panel, abre **SQL Editor -> New query**, pega el contenido de
-   `supabase/schema.sql` y dale **Run**. Esto crea las tablas `customers` y `codes`.
-3. Ve a **Settings -> API** y copia:
-   - **Project URL**
-   - **service_role key** (no la "anon" — esta clave solo se usa del lado del servidor)
+- **Stack:** Next.js 14 (App Router), React 18, Supabase (`@supabase/supabase-js`), `html5-qrcode`, `qrcode.react`, `@phosphor-icons/react`.
+- **Alcance actual:** Tarjeta digital por teléfono + placa (`/`), panel de operador con autenticación (`/operador`), catálogo de paquetes (`/paquetes`) y generador de QR de paquetes (`/qr-paquetes`).
 
-## 2. Configura las variables de entorno
+---
+
+## 1. Flujo Git para el auditor
+
+El proyecto se gestiona en Git. Para iniciar la auditoría sin alterar la rama principal:
+
 ```bash
-cp .env.local.example .env.local
-```
-Abre `.env.local` y pega ahí la URL y la service role key.
+# 1. Clonar el repositorio e ingresar al proyecto
+git clone https://github.com/Rubensotelo0/car-wash-loyalty.git
+cd car-wash-loyalty
 
-## 3. Instala y corre
+# 2. Revisar estado, ramas e historial reciente
+git status
+git branch -a
+git log -n 10 --oneline
+
+# 3. Crear una rama dedicada para auditoría / correcciones
+git checkout -b audit/revision-inicial
+```
+
+Al finalizar cambios:
+
+```bash
+git status
+git diff
+git add README.md   # o los archivos modificados
+git commit -m "docs: actualiza guía de auditoría"
+git push -u origin audit/revision-inicial
+```
+
+> **Nota:** Nunca hagas commit de `.env.local` (ya está excluido en `.gitignore`).
+
+---
+
+## 2. Base de datos (Supabase)
+
+1. Crea un proyecto en [Supabase](https://supabase.com).
+2. En **SQL Editor -> New query**, ejecuta en orden:
+   - [`supabase/schema.sql`](supabase/schema.sql): crea las tablas `customers` (`PK (phone, plate)`) y `codes` (`token`, `used`, `used_by`, `used_by_plate`), y desactiva RLS.
+   - [`supabase/schema_operadores.sql`](supabase/schema_operadores.sql): crea la tabla `operators` e inserta un operador inicial (`5512345678` / `admin123` — **cambiar antes de producción**).
+   - *(Solo si migras una BD antigua sin columna `plate`)*: [`supabase/migracion_placas.sql`](supabase/migracion_placas.sql).
+
+---
+
+## 3. Variables de entorno
+
+No existe `.env.local.example` en el repositorio; crea `.env.local` en la raíz con las credenciales de **Project Settings -> API** de Supabase:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=tu-service-role-key
+```
+
+> **Importante para auditoría:** [`lib/supabaseClient.js`](lib/supabaseClient.js) incluye una URL y una llave pública de respaldo (`FALLBACK_URL` / `FALLBACK_KEY`) cuando no detecta variables de entorno válidas. Verifica que en producción estén configuradas las variables reales y evalúa retirar el fallback.
+
+---
+
+## 4. Instalación, ejecución y build
+
 ```bash
 npm install
-npm run dev
+npm run dev      # Entorno local en http://localhost:3000
 ```
 
-- Pantalla del cliente: http://localhost:3000
-- Pantalla del negocio: http://localhost:3000/operador
+Validación de compilación para producción:
 
-## Cómo probarlo
-1. Abre `/operador` en una pestaña y `/` en otra (o en tu celular, una vez que
-   lo subas a Vercel y tengas una URL real).
-2. En `/operador`, da clic en **Generar código**.
-3. En `/`, escribe un número de celular, confirma, y teclea el código que
-   apareció en `/operador`.
-4. Repite hasta 6 veces para ver aparecer el premio.
-5. En `/operador`, sección "Buscar cliente", busca ese mismo número para ver
-   su tarjeta, deshacer un sello, o canjear el premio con la confirmación verbal.
+```bash
+npm run build
+npm run start
+```
 
-## Qué sigue (no incluido todavía)
-- **Escaneo por cámara**: hoy el cliente teclea el código a mano. El siguiente
-  paso natural es agregar la librería `html5-qrcode` para leerlo con la cámara
-  directo — la lógica de validación (`/api/validar-codigo`) no cambia nada,
-  solo cómo se captura el texto del código.
-- **Deploy**: sube este proyecto a GitHub y conéctalo a Vercel (vercel.com) para
-  tener una URL pública real, en vez de localhost.
-- **PWA instalable**: agregar un `manifest.json` para que el cliente pueda
-  hacer "Agregar a inicio" en su iPhone.
+> Actualmente `package.json` no define scripts de `lint` ni pruebas automatizadas (`test`).
+
+---
+
+## 5. Mapa de rutas y API
+
+### Pantallas (`app/`)
+| Ruta | Archivo | Descripción |
+| :--- | :--- | :--- |
+| `/` | [`app/page.js`](app/page.js) | Tarjeta del cliente: alta por celular, gestión de placas, escáner QR (`html5-qrcode`) o ingreso manual de código. |
+| `/operador` | [`app/operador/page.js`](app/operador/page.js) | Login de operador, generación de códigos/QR de un solo uso (TTL 90s), búsqueda de cliente y gestión de sellos/canjes. |
+| `/paquetes` | [`app/paquetes/page.js`](app/paquetes/page.js) | Catálogo comercial y enlaces a WhatsApp. |
+| `/qr-paquetes` | [`app/qr-paquetes/page.js`](app/qr-paquetes/page.js) | Descarga en PNG/SVG del QR que apunta a `/paquetes`. |
+
+### Endpoints (`app/api/`)
+- **Cliente y códigos:**
+  - `GET /api/tarjeta?phone=...&plate=...` — consulta tarjetas/vehículos del cliente y persiste cookie `carwash_phone`.
+  - `POST /api/agregar-carro` — registra una placa (`stamps = 0`) para un teléfono.
+  - `GET /api/validar-codigo?token=...` — valida existencia, uso previo y vigencia (90s).
+  - `POST /api/validar-codigo` — marca el código como usado y suma 1 sello (máximo 5).
+- **Operador (panel):**
+  - `POST /api/operador/login`, `POST /api/operador/logout`, `GET /api/operador/verificar` — manejo de sesión mediante cookie `operator_session`.
+  - `POST /api/generar-codigo`, `POST /api/anular-codigo` — emisión y anulación de tokens temporales.
+  - `POST /api/sumar-sello`, `POST /api/deshacer-sello`, `POST /api/canjear-premio` — ajustes manuales y reinicio de sellos al canjear.
+
+---
+
+## 6. Puntos clave para continuar la auditoría
+
+1. **Autorización en backend:** Los endpoints de operador (`/api/generar-codigo`, `/api/anular-codigo`, `/api/sumar-sello`, `/api/deshacer-sello`, `/api/canjear-premio`) no validan la cookie `operator_session` en el servidor.
+2. **Manejo de sesión y contraseñas:** `operator_session` se emite con `httpOnly: false` guardando el teléfono en texto plano, y `operators.password` se compara en texto plano sin hashing (`bcrypt`/`scrypt`).
+3. **Configuración de Supabase:** `customers` y `codes` tienen RLS desactivado; `operators` tiene una política `SELECT USING (true)` y credencial de ejemplo en [`supabase/schema_operadores.sql`](supabase/schema_operadores.sql). Además, [`lib/supabaseClient.js`](lib/supabaseClient.js) contiene llaves de fallback en código fuente.
+4. **Trazabilidad de placa en `codes`:** La columna `used_by_plate` existe en el esquema SQL, pero `POST /api/validar-codigo` actualmente solo registra `used_by`.
+5. **Pendientes sugeridos:** Agregar `.env.local.example`, definir suite mínima de pruebas y validar manifiesto PWA (`manifest.json`) si se requiere instalación móvil completa.
