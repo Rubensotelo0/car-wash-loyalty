@@ -1055,40 +1055,49 @@ a.link {
 
 /* Dinamismo y botón real en hero de /paquetes */
 @keyframes heroKenBurns {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.08); }
-  100% { transform: scale(1); }
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.1) translate(-1.5%, -1%); }
+  100% { transform: scale(1) translate(0, 0); }
+}
+@keyframes dropFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.06); }
 }
 @keyframes heroBtnShine {
-  0%, 65% { transform: translateX(-140%) skewX(-20deg); }
+  0%, 60% { transform: translateX(-140%) skewX(-20deg); }
   100% { transform: translateX(260%) skewX(-20deg); }
 }
 @keyframes heroRewardPulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.35); }
-  50% { box-shadow: 0 0 16px 2px rgba(34, 211, 238, 0.45); }
+  50% { box-shadow: 0 0 18px 3px rgba(34, 211, 238, 0.55); }
 }
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.95);
-    filter: blur(4px);
+    transform: translateY(24px) scale(0.94);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: blur(0);
   }
 }
 @keyframes knobPulse {
   0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55); }
-  50% { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 0 0 6px rgba(253, 224, 71, 0.24), 0 6px 18px rgba(0, 0, 0, 0.65); }
+  50% { transform: translate(-50%, -50%) scale(1.14); box-shadow: 0 0 0 8px rgba(253, 224, 71, 0.28), 0 6px 20px rgba(0, 0, 0, 0.7); }
+}
+@keyframes arrowNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
 }
 
 .catalog-hero {
   overflow: hidden;
 }
+.catalog-hero .catalog-brand svg {
+  animation: dropFloat 2.8s ease-in-out infinite;
+}
 .catalog-hero-image img {
-  animation: heroKenBurns 14s ease-in-out infinite;
+  animation: heroKenBurns 11s ease-in-out infinite;
   will-change: transform;
 }
 .catalog-hero .hero-stamps-pill {
@@ -1103,16 +1112,18 @@ a.link {
   border: 1.5px solid rgba(34, 211, 238, 0.55) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   cursor: pointer;
+  animation: heroRewardPulse 3s ease-in-out infinite;
   transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease;
 }
 .catalog-hero .hero-stamps-pill:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 .catalog-hero .hero-stamps-pill .stamps-icon {
   color: var(--aqua-neon);
 }
 .catalog-hero .hero-stamps-pill .stamps-arrow {
-  opacity: 0.75;
+  opacity: 0.85;
+  animation: arrowNudge 1.8s ease-in-out infinite;
   transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -1121,7 +1132,7 @@ a.link {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  animation: heroFadeUp 360ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: heroFadeUp 420ms cubic-bezier(0.19, 1, 0.22, 1) both;
 }
 .catalog-hero .hero-reward-pill {
   display: inline-flex;
@@ -1135,13 +1146,13 @@ a.link {
   animation: heroRewardPulse 2.6s ease-in-out infinite;
 }
 .catalog-hero .catalog-hero-copy h1 {
-  animation: heroFadeUp 380ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both;
+  animation: heroFadeUp 440ms cubic-bezier(0.19, 1, 0.22, 1) 60ms both;
 }
 .catalog-hero .hero-ig-note {
-  animation: heroFadeUp 380ms cubic-bezier(0.23, 1, 0.32, 1) 140ms both;
+  animation: heroFadeUp 440ms cubic-bezier(0.19, 1, 0.22, 1) 150ms both;
 }
 .catalog-hero .catalog-actions {
-  animation: heroFadeUp 400ms cubic-bezier(0.23, 1, 0.32, 1) 220ms both;
+  animation: heroFadeUp 460ms cubic-bezier(0.19, 1, 0.22, 1) 240ms both;
 }
 .catalog-hero .hero-ig-btn {
   position: relative;
@@ -1149,11 +1160,11 @@ a.link {
   transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 150ms ease;
 }
 .catalog-hero .hero-ig-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 .catalog-hero .hero-ig-btn::after,
-.service-sheet.is-featured .service-cta::after,
-.service-sheet.is-premium .service-cta::after {
+.service-cta::after,
+.extra-quote-btn::after {
   content: "";
   position: absolute;
   top: 0;
@@ -1161,13 +1172,14 @@ a.link {
   width: 45%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
-  animation: heroBtnShine 3.6s ease-in-out infinite;
+  animation: heroBtnShine 3.2s ease-in-out infinite;
   pointer-events: none;
 }
 
 /* === CATALOG EXPANSION START === */
 :root {
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
@@ -1177,7 +1189,7 @@ html {
 
 @keyframes pulseLiveDot {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.4); opacity: 0.45; }
+  50% { transform: scale(1.5); opacity: 0.4; }
 }
 
 .package-group {
@@ -1193,7 +1205,7 @@ html {
 }
 
 .catalog-intro {
-  animation: heroFadeUp 400ms var(--ease-out-quint) 260ms both;
+  animation: heroFadeUp 460ms var(--ease-out-expo) 300ms both;
 }
 
 .catalog-primary,
@@ -1211,18 +1223,16 @@ html {
 .service-cta:active,
 .extra-quote-btn:active,
 .contact-grid a:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
 .reveal-card {
   opacity: 0;
-  transform: translateY(28px) scale(0.94);
-  filter: blur(4px);
-  will-change: transform, opacity, filter;
+  transform: translateY(34px) scale(0.92);
+  will-change: transform, opacity;
   transition:
-    opacity 420ms var(--ease-out-quint),
-    transform 420ms var(--ease-out-quint),
-    filter 420ms var(--ease-out-quint);
+    opacity 460ms var(--ease-out-expo),
+    transform 460ms var(--ease-out-expo);
 }
 .package-group .reveal-card:nth-child(2) {
   transition-delay: 70ms;
@@ -1233,35 +1243,94 @@ html {
 .reveal-card.is-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
-  filter: blur(0);
 }
 
-/* Cascada interna al revelarse cada tarjeta */
+/* Cascada interna notoria al revelarse cada tarjeta */
+.reveal-card .service-sheet-top > strong,
+.reveal-card .price-stack strong {
+  opacity: 0;
+  transform: translateY(10px) scale(0.84);
+  transition:
+    opacity 420ms var(--ease-out-expo) 120ms,
+    transform 420ms var(--ease-out-expo) 120ms;
+}
+.reveal-card .service-mark svg {
+  opacity: 0;
+  transform: scale(0.6) rotate(-18deg);
+  transition:
+    opacity 380ms var(--ease-out-quint) 90ms,
+    transform 420ms var(--ease-out-expo) 90ms;
+}
+.reveal-card .price-info-item,
+.reveal-card .spec-chips-row span,
+.reveal-card .vonixx-pills span {
+  opacity: 0;
+  transform: translateY(12px) scale(0.88);
+  transition:
+    opacity 380ms var(--ease-out-quint),
+    transform 420ms var(--ease-out-expo);
+}
+.reveal-card .service-media-box,
+.reveal-card .ba-slider-box,
+.reveal-card .image-story-main {
+  opacity: 0;
+  transform: translateY(18px) scale(0.94);
+  transition:
+    opacity 460ms var(--ease-out-quint) 100ms,
+    transform 460ms var(--ease-out-expo) 100ms;
+}
 .reveal-card .package-detail li,
 .reveal-card .extra-row,
 .reveal-card .service-cta {
   opacity: 0;
-  transform: translateX(-14px);
+  transform: translateX(-18px);
   transition:
-    opacity 320ms var(--ease-out-quint),
-    transform 320ms var(--ease-out-quint);
+    opacity 380ms var(--ease-out-quint),
+    transform 380ms var(--ease-out-expo);
 }
 .reveal-card .service-cta {
-  transform: translateY(12px) scale(0.97);
+  transform: translateY(16px) scale(0.95);
 }
+
+.reveal-card.is-visible .service-sheet-top > strong,
+.reveal-card.is-visible .price-stack strong,
+.reveal-card.is-visible .service-mark svg,
+.reveal-card.is-visible .price-info-item,
+.reveal-card.is-visible .spec-chips-row span,
+.reveal-card.is-visible .vonixx-pills span,
+.reveal-card.is-visible .service-media-box,
+.reveal-card.is-visible .ba-slider-box,
+.reveal-card.is-visible .image-story-main,
 .reveal-card.is-visible .package-detail li,
 .reveal-card.is-visible .extra-row,
 .reveal-card.is-visible .service-cta {
   opacity: 1;
-  transform: translate(0, 0) scale(1);
+  transform: translate(0, 0) scale(1) rotate(0);
 }
-.reveal-card.is-visible .package-detail li:nth-child(1) { transition-delay: 70ms; }
-.reveal-card.is-visible .package-detail li:nth-child(2) { transition-delay: 120ms; }
-.reveal-card.is-visible .package-detail li:nth-child(3) { transition-delay: 170ms; }
-.reveal-card.is-visible .package-detail li:nth-child(4) { transition-delay: 220ms; }
-.reveal-card.is-visible .extra-row:nth-child(1) { transition-delay: 90ms; }
-.reveal-card.is-visible .extra-row:nth-child(2) { transition-delay: 160ms; }
-.reveal-card.is-visible .service-cta { transition-delay: 150ms; }
+
+.reveal-card.is-visible .price-info-item:nth-child(1),
+.reveal-card.is-visible .spec-chips-row span:nth-child(1),
+.reveal-card.is-visible .vonixx-pills span:nth-child(1) { transition-delay: 80ms; }
+.reveal-card.is-visible .price-info-item:nth-child(2),
+.reveal-card.is-visible .spec-chips-row span:nth-child(2),
+.reveal-card.is-visible .vonixx-pills span:nth-child(2) { transition-delay: 140ms; }
+.reveal-card.is-visible .price-info-item:nth-child(3),
+.reveal-card.is-visible .spec-chips-row span:nth-child(3),
+.reveal-card.is-visible .vonixx-pills span:nth-child(3) { transition-delay: 200ms; }
+.reveal-card.is-visible .vonixx-pills span:nth-child(4) { transition-delay: 260ms; }
+
+.reveal-card.is-visible .package-detail li:nth-child(1) { transition-delay: 90ms; }
+.reveal-card.is-visible .package-detail li:nth-child(2) { transition-delay: 150ms; }
+.reveal-card.is-visible .package-detail li:nth-child(3) { transition-delay: 210ms; }
+.reveal-card.is-visible .package-detail li:nth-child(4) { transition-delay: 270ms; }
+.reveal-card.is-visible .extra-row:nth-child(1) { transition-delay: 100ms; }
+.reveal-card.is-visible .extra-row:nth-child(2) { transition-delay: 180ms; }
+.reveal-card.is-visible .service-cta { transition-delay: 190ms; }
+
+.service-cta svg,
+.extra-quote-btn svg {
+  animation: arrowNudge 2s ease-in-out infinite;
+}
 
 @media (hover: hover) and (pointer: fine) {
   .catalog-hero .hero-stamps-pill:hover {
@@ -1310,12 +1379,17 @@ html {
 }
 .quick-jump-bar a {
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
   text-align: center;
-  padding: 8px 10px;
+  padding: 8px 6px;
   border-radius: 999px;
-  font: 700 12.5px "DM Sans", sans-serif;
+  font: 700 12px "DM Sans", sans-serif;
   color: rgba(255, 255, 255, 0.78);
   text-decoration: none;
+  touch-action: manipulation;
   transition: background-color 220ms var(--ease-in-out-cubic), color 180ms ease, transform 180ms var(--ease-out-quint), box-shadow 220ms ease;
 }
 .quick-jump-bar a.is-active {
@@ -1490,7 +1564,7 @@ html {
   will-change: clip-path;
 }
 .ba-before-clip.is-snapping {
-  transition: clip-path 340ms var(--ease-in-out-cubic);
+  transition: clip-path 420ms var(--ease-in-out-cubic);
 }
 .ba-img {
   position: absolute !important;
@@ -1543,7 +1617,7 @@ html {
   pointer-events: none;
 }
 .ba-divider.is-snapping {
-  transition: left 340ms var(--ease-in-out-cubic);
+  transition: left 420ms var(--ease-in-out-cubic);
 }
 .ba-knob {
   position: absolute;
@@ -1590,9 +1664,9 @@ html {
 }
 .ba-quick-bar button {
   width: auto;
-  min-height: 34px;
+  min-height: 38px;
   pointer-events: auto;
-  padding: 6px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
   font: 700 11.5px "DM Sans", sans-serif;
   color: #fff;
@@ -1656,8 +1730,10 @@ html {
 .extra-quote-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 9px 14px;
+  min-height: 44px;
+  padding: 10px 14px;
   border-radius: 999px;
   font: 800 12.5px "DM Sans", sans-serif;
   color: #041922;
@@ -1665,7 +1741,27 @@ html {
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
+  touch-action: manipulation;
   box-shadow: 0 4px 12px rgba(34, 211, 238, 0.25);
+}
+
+@media (max-width: 420px) {
+  .price-info-three {
+    gap: 6px;
+  }
+  .price-info-item {
+    padding: 9px 6px;
+  }
+  .price-info-item span {
+    font-size: 10.5px;
+  }
+  .extra-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .extra-quote-btn {
+    width: 100%;
+  }
 }
 
 .vonixx-pills {
@@ -1695,21 +1791,35 @@ html {
   html {
     scroll-behavior: auto;
   }
+  .catalog-hero .catalog-brand svg,
   .catalog-hero-image img,
+  .catalog-hero .hero-stamps-pill,
+  .catalog-hero .hero-stamps-pill .stamps-arrow,
   .catalog-hero .hero-ig-row,
   .catalog-hero .hero-reward-pill,
   .catalog-hero .catalog-hero-copy h1,
   .catalog-hero .hero-ig-note,
   .catalog-hero .catalog-actions,
   .catalog-hero .hero-ig-btn::after,
-  .service-sheet.is-featured .service-cta::after,
-  .service-sheet.is-premium .service-cta::after,
+  .service-cta::after,
+  .extra-quote-btn::after,
+  .service-cta svg,
+  .extra-quote-btn svg,
   .catalog-intro,
   .live-pill i,
   .ba-knob {
     animation: none;
   }
   .reveal-card,
+  .reveal-card .service-sheet-top > strong,
+  .reveal-card .price-stack strong,
+  .reveal-card .service-mark svg,
+  .reveal-card .price-info-item,
+  .reveal-card .spec-chips-row span,
+  .reveal-card .vonixx-pills span,
+  .reveal-card .service-media-box,
+  .reveal-card .ba-slider-box,
+  .reveal-card .image-story-main,
   .reveal-card .package-detail li,
   .reveal-card .extra-row,
   .reveal-card .service-cta {

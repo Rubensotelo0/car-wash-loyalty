@@ -159,13 +159,24 @@ export default function PaquetesPage() {
   const [activeNav, setActiveNav] = useState('sec-lavados');
   const [sliderPos, setSliderPos] = useState(50);
   const [isQuickSnap, setIsQuickSnap] = useState(false);
+  const motorInteractedRef = useRef(false);
+  const motorTimersRef = useRef([]);
+
+  function clearMotorDemoTimers() {
+    motorTimersRef.current.forEach((id) => clearTimeout(id));
+    motorTimersRef.current = [];
+  }
 
   function handleSliderDrag(e) {
+    motorInteractedRef.current = true;
+    clearMotorDemoTimers();
     setIsQuickSnap(false);
     setSliderPos(Number(e.target.value));
   }
 
   function handleQuickSnap(targetPos) {
+    motorInteractedRef.current = true;
+    clearMotorDemoTimers();
     setIsQuickSnap(true);
     setSliderPos(targetPos);
   }
@@ -174,6 +185,11 @@ export default function PaquetesPage() {
     const root = pageRef.current;
     if (!root) return;
 
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const revealEls = root.querySelectorAll('.reveal-card');
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -181,10 +197,37 @@ export default function PaquetesPage() {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
             revealObserver.unobserve(entry.target);
+
+            if (
+              entry.target.id === 'sec-motor' &&
+              !prefersReduced &&
+              !motorInteractedRef.current
+            ) {
+              clearMotorDemoTimers();
+              const t1 = setTimeout(() => {
+                if (!motorInteractedRef.current) {
+                  setIsQuickSnap(true);
+                  setSliderPos(76);
+                }
+              }, 260);
+              const t2 = setTimeout(() => {
+                if (!motorInteractedRef.current) {
+                  setIsQuickSnap(true);
+                  setSliderPos(24);
+                }
+              }, 720);
+              const t3 = setTimeout(() => {
+                if (!motorInteractedRef.current) {
+                  setIsQuickSnap(true);
+                  setSliderPos(50);
+                }
+              }, 1180);
+              motorTimersRef.current = [t1, t2, t3];
+            }
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
 
@@ -205,6 +248,7 @@ export default function PaquetesPage() {
     });
 
     return () => {
+      clearMotorDemoTimers();
       revealObserver.disconnect();
       sectionObserver.disconnect();
     };
@@ -218,7 +262,15 @@ export default function PaquetesPage() {
   )}`;
 
   return (
-    <main ref={pageRef} className="catalog-page">
+    <>
+      <div className="bubbles-container" aria-hidden="true">
+        <div className="bubble" />
+        <div className="bubble" />
+        <div className="bubble" />
+        <div className="bubble" />
+        <div className="bubble" />
+      </div>
+      <main ref={pageRef} className="catalog-page">
       <header className="catalog-hero">
         <div className="hero-top-row">
           <div className="catalog-brand">
@@ -674,5 +726,6 @@ export default function PaquetesPage() {
         </div>
       </footer>
     </main>
+    </>
   );
 }
