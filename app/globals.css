@@ -1056,7 +1056,7 @@ a.link {
 /* Dinamismo y botón real en hero de /paquetes */
 @keyframes heroKenBurns {
   0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+  50% { transform: scale(1.08); }
   100% { transform: scale(1); }
 }
 @keyframes heroBtnShine {
@@ -1070,19 +1070,25 @@ a.link {
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.97);
+    transform: translateY(22px) scale(0.95);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+    filter: blur(0);
   }
+}
+@keyframes knobPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55); }
+  50% { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 0 0 6px rgba(253, 224, 71, 0.24), 0 6px 18px rgba(0, 0, 0, 0.65); }
 }
 
 .catalog-hero {
   overflow: hidden;
 }
 .catalog-hero-image img {
-  animation: heroKenBurns 18s ease-in-out infinite;
+  animation: heroKenBurns 14s ease-in-out infinite;
   will-change: transform;
 }
 .catalog-hero .hero-stamps-pill {
@@ -1097,10 +1103,10 @@ a.link {
   border: 1.5px solid rgba(34, 211, 238, 0.55) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   cursor: pointer;
-  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease;
 }
 .catalog-hero .hero-stamps-pill:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 .catalog-hero .hero-stamps-pill .stamps-icon {
   color: var(--aqua-neon);
@@ -1115,7 +1121,7 @@ a.link {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  animation: heroFadeUp 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: heroFadeUp 360ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 .catalog-hero .hero-reward-pill {
   display: inline-flex;
@@ -1129,23 +1135,25 @@ a.link {
   animation: heroRewardPulse 2.6s ease-in-out infinite;
 }
 .catalog-hero .catalog-hero-copy h1 {
-  animation: heroFadeUp 260ms cubic-bezier(0.23, 1, 0.32, 1) 40ms both;
+  animation: heroFadeUp 380ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both;
 }
 .catalog-hero .hero-ig-note {
-  animation: heroFadeUp 260ms cubic-bezier(0.23, 1, 0.32, 1) 90ms both;
+  animation: heroFadeUp 380ms cubic-bezier(0.23, 1, 0.32, 1) 140ms both;
 }
 .catalog-hero .catalog-actions {
-  animation: heroFadeUp 260ms cubic-bezier(0.23, 1, 0.32, 1) 140ms both;
+  animation: heroFadeUp 400ms cubic-bezier(0.23, 1, 0.32, 1) 220ms both;
 }
 .catalog-hero .hero-ig-btn {
   position: relative;
   overflow: hidden;
-  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 150ms ease;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 150ms ease;
 }
 .catalog-hero .hero-ig-btn:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
-.catalog-hero .hero-ig-btn::after {
+.catalog-hero .hero-ig-btn::after,
+.service-sheet.is-featured .service-cta::after,
+.service-sheet.is-premium .service-cta::after {
   content: "";
   position: absolute;
   top: 0;
@@ -1153,7 +1161,7 @@ a.link {
   width: 45%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
-  animation: heroBtnShine 3.8s ease-in-out infinite;
+  animation: heroBtnShine 3.6s ease-in-out infinite;
   pointer-events: none;
 }
 
@@ -1185,7 +1193,7 @@ html {
 }
 
 .catalog-intro {
-  animation: heroFadeUp 240ms var(--ease-out-quint) 160ms both;
+  animation: heroFadeUp 400ms var(--ease-out-quint) 260ms both;
 }
 
 .catalog-primary,
@@ -1193,7 +1201,9 @@ html {
 .service-cta,
 .extra-quote-btn,
 .contact-grid a {
-  transition: transform 120ms var(--ease-out-quint), background-color 150ms ease, border-color 150ms ease, filter 150ms ease;
+  position: relative;
+  overflow: hidden;
+  transition: transform 140ms var(--ease-out-quint), background-color 150ms ease, border-color 150ms ease, filter 150ms ease;
 }
 
 .catalog-primary:active,
@@ -1201,36 +1211,66 @@ html {
 .service-cta:active,
 .extra-quote-btn:active,
 .contact-grid a:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .reveal-card {
   opacity: 0;
-  transform: translateY(12px) scale(0.97);
-  will-change: transform, opacity;
+  transform: translateY(28px) scale(0.94);
+  filter: blur(4px);
+  will-change: transform, opacity, filter;
   transition:
-    opacity 260ms var(--ease-out-quint),
-    transform 260ms var(--ease-out-quint);
+    opacity 420ms var(--ease-out-quint),
+    transform 420ms var(--ease-out-quint),
+    filter 420ms var(--ease-out-quint);
 }
 .package-group .reveal-card:nth-child(2) {
-  transition-delay: 50ms;
+  transition-delay: 70ms;
 }
 .package-group .reveal-card:nth-child(3) {
-  transition-delay: 100ms;
+  transition-delay: 140ms;
 }
 .reveal-card.is-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
+  filter: blur(0);
 }
+
+/* Cascada interna al revelarse cada tarjeta */
+.reveal-card .package-detail li,
+.reveal-card .extra-row,
+.reveal-card .service-cta {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition:
+    opacity 320ms var(--ease-out-quint),
+    transform 320ms var(--ease-out-quint);
+}
+.reveal-card .service-cta {
+  transform: translateY(12px) scale(0.97);
+}
+.reveal-card.is-visible .package-detail li,
+.reveal-card.is-visible .extra-row,
+.reveal-card.is-visible .service-cta {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+.reveal-card.is-visible .package-detail li:nth-child(1) { transition-delay: 70ms; }
+.reveal-card.is-visible .package-detail li:nth-child(2) { transition-delay: 120ms; }
+.reveal-card.is-visible .package-detail li:nth-child(3) { transition-delay: 170ms; }
+.reveal-card.is-visible .package-detail li:nth-child(4) { transition-delay: 220ms; }
+.reveal-card.is-visible .extra-row:nth-child(1) { transition-delay: 90ms; }
+.reveal-card.is-visible .extra-row:nth-child(2) { transition-delay: 160ms; }
+.reveal-card.is-visible .service-cta { transition-delay: 150ms; }
 
 @media (hover: hover) and (pointer: fine) {
   .catalog-hero .hero-stamps-pill:hover {
     background: rgba(16, 48, 66, 0.95) !important;
     border-color: var(--aqua-neon) !important;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
   }
   .catalog-hero .hero-stamps-pill:hover .stamps-arrow {
-    transform: translateX(2px);
+    transform: translateX(3px);
   }
   .quick-jump-bar a:not(.is-active):hover {
     color: #fff;
@@ -1238,12 +1278,12 @@ html {
   }
   .service-cta:hover,
   .extra-quote-btn:hover {
-    filter: brightness(1.07);
-    transform: translateY(-1px);
+    filter: brightness(1.08);
+    transform: translateY(-2px);
   }
   .contact-grid a:hover {
     border-color: rgba(0, 210, 255, 0.48);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
   }
   .ba-quick-bar button:hover {
     border-color: var(--gold-light);
@@ -1276,16 +1316,17 @@ html {
   font: 700 12.5px "DM Sans", sans-serif;
   color: rgba(255, 255, 255, 0.78);
   text-decoration: none;
-  transition: background-color 180ms var(--ease-in-out-cubic), color 150ms ease, transform 120ms var(--ease-out-quint);
+  transition: background-color 220ms var(--ease-in-out-cubic), color 180ms ease, transform 180ms var(--ease-out-quint), box-shadow 220ms ease;
 }
 .quick-jump-bar a.is-active {
   color: #041922;
   background: var(--aqua-neon);
   font-weight: 800;
-  box-shadow: 0 2px 10px rgba(34, 211, 238, 0.35);
+  transform: scale(1.03);
+  box-shadow: 0 3px 14px rgba(34, 211, 238, 0.42);
 }
 .quick-jump-bar a:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
 .price-stack {
@@ -1449,7 +1490,7 @@ html {
   will-change: clip-path;
 }
 .ba-before-clip.is-snapping {
-  transition: clip-path 240ms var(--ease-in-out-cubic);
+  transition: clip-path 340ms var(--ease-in-out-cubic);
 }
 .ba-img {
   position: absolute !important;
@@ -1502,15 +1543,15 @@ html {
   pointer-events: none;
 }
 .ba-divider.is-snapping {
-  transition: left 240ms var(--ease-in-out-cubic);
+  transition: left 340ms var(--ease-in-out-cubic);
 }
 .ba-knob {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--gold-light);
   color: #1f1705;
@@ -1518,7 +1559,8 @@ html {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-  transition: transform 120ms var(--ease-out-quint);
+  animation: knobPulse 2.2s ease-in-out infinite;
+  transition: transform 140ms var(--ease-out-quint);
 }
 .ba-range-input {
   position: absolute;
@@ -1531,7 +1573,8 @@ html {
   margin: 0;
 }
 .ba-range-input:active + .ba-divider .ba-knob {
-  transform: translate(-50%, -50%) scale(1.08);
+  animation: none;
+  transform: translate(-50%, -50%) scale(1.14);
 }
 .ba-quick-bar {
   position: absolute;
@@ -1561,10 +1604,17 @@ html {
   align-items: center;
   gap: 4px;
   touch-action: manipulation;
-  transition: transform 120ms var(--ease-out-quint), border-color 150ms ease;
+  transition: transform 140ms var(--ease-out-quint), background-color 180ms ease, color 180ms ease, border-color 150ms ease;
+}
+.ba-quick-bar button.is-active {
+  color: #1f1705;
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  font-weight: 800;
+  box-shadow: 0 3px 12px rgba(245, 200, 91, 0.35);
 }
 .ba-quick-bar button:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
   border-color: var(--gold-light);
 }
 
@@ -1652,13 +1702,20 @@ html {
   .catalog-hero .hero-ig-note,
   .catalog-hero .catalog-actions,
   .catalog-hero .hero-ig-btn::after,
+  .service-sheet.is-featured .service-cta::after,
+  .service-sheet.is-premium .service-cta::after,
   .catalog-intro,
-  .live-pill i {
+  .live-pill i,
+  .ba-knob {
     animation: none;
   }
-  .reveal-card {
+  .reveal-card,
+  .reveal-card .package-detail li,
+  .reveal-card .extra-row,
+  .reveal-card .service-cta {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
     will-change: auto;
   }

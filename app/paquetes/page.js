@@ -184,7 +184,7 @@ export default function PaquetesPage() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
 
@@ -501,13 +501,25 @@ export default function PaquetesPage() {
             </div>
 
             <div className="ba-quick-bar">
-              <button type="button" onClick={() => handleQuickSnap(100)}>
+              <button
+                type="button"
+                className={sliderPos === 100 ? 'is-active' : ''}
+                onClick={() => handleQuickSnap(100)}
+              >
                 Antes
               </button>
-              <button type="button" onClick={() => handleQuickSnap(50)}>
+              <button
+                type="button"
+                className={sliderPos === 50 ? 'is-active' : ''}
+                onClick={() => handleQuickSnap(50)}
+              >
                 50 / 50
               </button>
-              <button type="button" onClick={() => handleQuickSnap(0)}>
+              <button
+                type="button"
+                className={sliderPos === 0 ? 'is-active' : ''}
+                onClick={() => handleQuickSnap(0)}
+              >
                 Después
               </button>
             </div>
