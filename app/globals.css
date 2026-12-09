@@ -1056,7 +1056,7 @@ a.link {
 /* Dinamismo y botón real en hero de /paquetes */
 @keyframes heroKenBurns {
   0% { transform: scale(1); }
-  50% { transform: scale(1.07); }
+  50% { transform: scale(1.05); }
   100% { transform: scale(1); }
 }
 @keyframes heroBtnShine {
@@ -1068,15 +1068,21 @@ a.link {
   50% { box-shadow: 0 0 16px 2px rgba(34, 211, 238, 0.45); }
 }
 @keyframes heroFadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .catalog-hero {
   overflow: hidden;
 }
-.catalog-hero > img {
-  animation: heroKenBurns 16s ease-in-out infinite;
+.catalog-hero-image img {
+  animation: heroKenBurns 18s ease-in-out infinite;
   will-change: transform;
 }
 .catalog-hero .hero-stamps-pill {
@@ -1091,21 +1097,17 @@ a.link {
   border: 1.5px solid rgba(34, 211, 238, 0.55) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
-}
-.catalog-hero .hero-stamps-pill:hover {
-  background: rgba(16, 48, 66, 0.95) !important;
-  border-color: var(--aqua-neon) !important;
-  transform: translateY(-1px);
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease;
 }
 .catalog-hero .hero-stamps-pill:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 .catalog-hero .hero-stamps-pill .stamps-icon {
   color: var(--aqua-neon);
 }
 .catalog-hero .hero-stamps-pill .stamps-arrow {
   opacity: 0.75;
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .catalog-hero .hero-ig-row {
@@ -1113,7 +1115,7 @@ a.link {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  animation: heroFadeUp 0.45s ease-out both;
+  animation: heroFadeUp 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 .catalog-hero .hero-reward-pill {
   display: inline-flex;
@@ -1127,21 +1129,21 @@ a.link {
   animation: heroRewardPulse 2.6s ease-in-out infinite;
 }
 .catalog-hero .catalog-hero-copy h1 {
-  animation: heroFadeUp 0.55s ease-out 0.08s both;
+  animation: heroFadeUp 260ms cubic-bezier(0.23, 1, 0.32, 1) 40ms both;
 }
 .catalog-hero .hero-ig-note {
-  animation: heroFadeUp 0.55s ease-out 0.16s both;
+  animation: heroFadeUp 260ms cubic-bezier(0.23, 1, 0.32, 1) 90ms both;
 }
 .catalog-hero .catalog-actions {
-  animation: heroFadeUp 0.55s ease-out 0.24s both;
+  animation: heroFadeUp 260ms cubic-bezier(0.23, 1, 0.32, 1) 140ms both;
 }
 .catalog-hero .hero-ig-btn {
   position: relative;
   overflow: hidden;
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 150ms ease;
 }
 .catalog-hero .hero-ig-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 .catalog-hero .hero-ig-btn::after {
   content: "";
@@ -1151,29 +1153,23 @@ a.link {
   width: 45%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
-  animation: heroBtnShine 3.6s ease-in-out infinite;
+  animation: heroBtnShine 3.8s ease-in-out infinite;
   pointer-events: none;
 }
 
-
 /* === CATALOG EXPANSION START === */
+:root {
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 @keyframes pulseLiveDot {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.45); opacity: 0.45; }
-}
-
-@keyframes pricePopIn {
-  0% { opacity: 0.4; transform: translateY(4px) scale(0.96); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes modalFadeIn {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
+  50% { transform: scale(1.4); opacity: 0.45; }
 }
 
 .package-group {
@@ -1188,39 +1184,69 @@ html {
   scroll-margin-top: 76px;
 }
 
+.catalog-intro {
+  animation: heroFadeUp 240ms var(--ease-out-quint) 160ms both;
+}
+
 .catalog-primary,
 .catalog-secondary,
 .service-cta,
-.extra-quote-btn {
-  transition: transform 0.15s ease, filter 0.15s ease;
+.extra-quote-btn,
+.contact-grid a {
+  transition: transform 120ms var(--ease-out-quint), background-color 150ms ease, border-color 150ms ease, filter 150ms ease;
 }
 
 .catalog-primary:active,
 .catalog-secondary:active,
 .service-cta:active,
-.extra-quote-btn:active {
+.extra-quote-btn:active,
+.contact-grid a:active {
   transform: scale(0.97);
 }
 
 .reveal-card {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(12px) scale(0.97);
+  will-change: transform, opacity;
+  transition:
+    opacity 260ms var(--ease-out-quint),
+    transform 260ms var(--ease-out-quint);
+}
+.package-group .reveal-card:nth-child(2) {
+  transition-delay: 50ms;
+}
+.package-group .reveal-card:nth-child(3) {
+  transition-delay: 100ms;
 }
 .reveal-card.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@media (hover: hover) and (pointer: fine) {
+  .catalog-hero .hero-stamps-pill:hover {
+    background: rgba(16, 48, 66, 0.95) !important;
+    border-color: var(--aqua-neon) !important;
+    transform: translateY(-1px);
   }
-  .reveal-card {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .catalog-hero .hero-stamps-pill:hover .stamps-arrow {
+    transform: translateX(2px);
+  }
+  .quick-jump-bar a:not(.is-active):hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .service-cta:hover,
+  .extra-quote-btn:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+  }
+  .contact-grid a:hover {
+    border-color: rgba(0, 210, 255, 0.48);
+    transform: translateY(-1px);
+  }
+  .ba-quick-bar button:hover {
+    border-color: var(--gold-light);
   }
 }
 
@@ -1250,7 +1276,7 @@ html {
   font: 700 12.5px "DM Sans", sans-serif;
   color: rgba(255, 255, 255, 0.78);
   text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  transition: background-color 180ms var(--ease-in-out-cubic), color 150ms ease, transform 120ms var(--ease-out-quint);
 }
 .quick-jump-bar a.is-active {
   color: #041922;
@@ -1259,7 +1285,7 @@ html {
   box-shadow: 0 2px 10px rgba(34, 211, 238, 0.35);
 }
 .quick-jump-bar a:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
 .price-stack {
@@ -1420,6 +1446,10 @@ html {
   position: absolute !important;
   inset: 0 !important;
   z-index: 1;
+  will-change: clip-path;
+}
+.ba-before-clip.is-snapping {
+  transition: clip-path 240ms var(--ease-in-out-cubic);
 }
 .ba-img {
   position: absolute !important;
@@ -1468,7 +1498,11 @@ html {
   background: var(--gold-light);
   box-shadow: 0 0 12px rgba(245, 200, 91, 0.85);
   transform: translateX(-50%);
+  will-change: left;
   pointer-events: none;
+}
+.ba-divider.is-snapping {
+  transition: left 240ms var(--ease-in-out-cubic);
 }
 .ba-knob {
   position: absolute;
@@ -1484,6 +1518,7 @@ html {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  transition: transform 120ms var(--ease-out-quint);
 }
 .ba-range-input {
   position: absolute;
@@ -1494,6 +1529,9 @@ html {
   opacity: 0;
   cursor: ew-resize;
   margin: 0;
+}
+.ba-range-input:active + .ba-divider .ba-knob {
+  transform: translate(-50%, -50%) scale(1.08);
 }
 .ba-quick-bar {
   position: absolute;
@@ -1509,6 +1547,7 @@ html {
 }
 .ba-quick-bar button {
   width: auto;
+  min-height: 34px;
   pointer-events: auto;
   padding: 6px 14px;
   border-radius: 999px;
@@ -1521,10 +1560,11 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  touch-action: manipulation;
+  transition: transform 120ms var(--ease-out-quint), border-color 150ms ease;
 }
 .ba-quick-bar button:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
   border-color: var(--gold-light);
 }
 
@@ -1599,5 +1639,43 @@ html {
   height: 100% !important;
   object-fit: cover !important;
   object-position: center 60% !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .catalog-hero-image img,
+  .catalog-hero .hero-ig-row,
+  .catalog-hero .hero-reward-pill,
+  .catalog-hero .catalog-hero-copy h1,
+  .catalog-hero .hero-ig-note,
+  .catalog-hero .catalog-actions,
+  .catalog-hero .hero-ig-btn::after,
+  .catalog-intro,
+  .live-pill i {
+    animation: none;
+  }
+  .reveal-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+  .catalog-hero .hero-stamps-pill,
+  .catalog-hero .hero-stamps-pill .stamps-arrow,
+  .catalog-hero .hero-ig-btn,
+  .catalog-primary,
+  .catalog-secondary,
+  .service-cta,
+  .extra-quote-btn,
+  .contact-grid a,
+  .quick-jump-bar a,
+  .ba-before-clip.is-snapping,
+  .ba-divider.is-snapping,
+  .ba-knob,
+  .ba-quick-bar button {
+    transition: none;
+  }
 }
 /* === CATALOG EXPANSION END === */

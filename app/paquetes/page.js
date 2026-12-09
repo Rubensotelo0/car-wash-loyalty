@@ -158,6 +158,17 @@ export default function PaquetesPage() {
 
   const [activeNav, setActiveNav] = useState('sec-lavados');
   const [sliderPos, setSliderPos] = useState(50);
+  const [isQuickSnap, setIsQuickSnap] = useState(false);
+
+  function handleSliderDrag(e) {
+    setIsQuickSnap(false);
+    setSliderPos(Number(e.target.value));
+  }
+
+  function handleQuickSnap(targetPos) {
+    setIsQuickSnap(true);
+    setSliderPos(targetPos);
+  }
 
   useEffect(() => {
     const root = pageRef.current;
@@ -457,7 +468,7 @@ export default function PaquetesPage() {
               className="ba-img ba-img-after"
             />
             <div
-              className="ba-before-clip"
+              className={`ba-before-clip ${isQuickSnap ? 'is-snapping' : ''}`}
               style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
             >
               <img
@@ -470,30 +481,33 @@ export default function PaquetesPage() {
             <span className="ba-corner-tag ba-tag-before">Antes</span>
             <span className="ba-corner-tag ba-tag-after">Después</span>
 
-            <div className="ba-divider" style={{ left: `${sliderPos}%` }}>
-              <span className="ba-knob">
-                <ArrowsLeftRight size={16} weight="bold" />
-              </span>
-            </div>
-
             <input
               type="range"
               min="0"
               max="100"
               value={sliderPos}
-              onChange={(e) => setSliderPos(Number(e.target.value))}
+              onChange={handleSliderDrag}
               className="ba-range-input"
               aria-label="Desliza para comparar antes y después"
             />
 
+            <div
+              className={`ba-divider ${isQuickSnap ? 'is-snapping' : ''}`}
+              style={{ left: `${sliderPos}%` }}
+            >
+              <span className="ba-knob">
+                <ArrowsLeftRight size={16} weight="bold" />
+              </span>
+            </div>
+
             <div className="ba-quick-bar">
-              <button type="button" onClick={() => setSliderPos(100)}>
+              <button type="button" onClick={() => handleQuickSnap(100)}>
                 Antes
               </button>
-              <button type="button" onClick={() => setSliderPos(50)}>
+              <button type="button" onClick={() => handleQuickSnap(50)}>
                 50 / 50
               </button>
-              <button type="button" onClick={() => setSliderPos(0)}>
+              <button type="button" onClick={() => handleQuickSnap(0)}>
                 Después
               </button>
             </div>
