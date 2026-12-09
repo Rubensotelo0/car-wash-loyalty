@@ -262,15 +262,7 @@ export default function PaquetesPage() {
   )}`;
 
   return (
-    <>
-      <div className="bubbles-container" aria-hidden="true">
-        <div className="bubble" />
-        <div className="bubble" />
-        <div className="bubble" />
-        <div className="bubble" />
-        <div className="bubble" />
-      </div>
-      <main ref={pageRef} className="catalog-page">
+    <main ref={pageRef} className="catalog-page">
       <header className="catalog-hero">
         <div className="hero-top-row">
           <div className="catalog-brand">
@@ -726,6 +718,5 @@ export default function PaquetesPage() {
         </div>
       </footer>
     </main>
-    </>
   );
 }
